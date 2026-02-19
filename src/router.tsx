@@ -5,7 +5,13 @@ import Post from "./app/post"
 import Messages from "./app/messages"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+	defaultOptions: {
+		queries: {
+			refetchOnWindowFocus: false,
+		},
+	},
+})
 
 const Router = () => (
 	<QueryClientProvider client={queryClient}>

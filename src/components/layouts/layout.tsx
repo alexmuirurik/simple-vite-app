@@ -1,13 +1,13 @@
 import type React from "react"
 import Navbar from "./navbar"
+import { useUser } from "../../hooks/useUser"
 
-const Layout = ({children}: {children: React.ReactNode}) => {
+const Layout = ({ children }: { children: React.ReactNode }) => {
+	const {data: user} = useUser()
 	return (
 		<div className="bg-neutral-100">
-            <Navbar />
-			<div className="mx-auto max-w-7xl py-4 ">
-				{children}
-			</div>
+			<Navbar user={user} />
+			<div className="mx-auto max-w-7xl py-4 ">{children}</div>
 		</div>
 	)
 }

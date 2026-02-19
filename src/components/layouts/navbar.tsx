@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
+import type { User } from "../../types/user"
 
-const Navbar = () => {
+const Navbar = ({ user }: { user: User | null }) => {
 	return (
 		<nav className="bg-white py-2 border-y border-neutral-300 rounded-2xl">
 			<div className="flex justify-between items-center mx-auto max-w-7xl">
@@ -28,12 +29,7 @@ const Navbar = () => {
 				</div>
 
 				<div className="flex items-center gap-4">
-					<button className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 rounded cursor-pointer">
-						<span className="font-bold">Login</span>
-					</button>
-					<button className="bg-blue-800 hover:bg-blue-700 text-white px-4 py-2 rounded cursor-pointer">
-						<span className="font-bold">Sign Up</span>
-					</button>
+					Hello {user?.firstName}
 				</div>
 			</div>
 		</nav>
