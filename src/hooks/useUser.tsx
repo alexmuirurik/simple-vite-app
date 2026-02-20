@@ -1,8 +1,10 @@
 import { authAxios } from "../lib/axios"
 import { useQuery } from "@tanstack/react-query"
+import type { User } from "../types/user"
 
-const fetchUser = async () => {
+const fetchUser = async (): Promise<User | null> => {
 	const res = await authAxios.get("/user")
+	if(res.status !== 200) return null
 	return res.data
 }
 

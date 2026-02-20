@@ -27,8 +27,10 @@ const LoginForm = () => {
 			}
 
 			if (res.data.token) {
+				console.log(res.data.token)
 				setLoading(false)
 				localStorage.setItem("authToken", res.data.token)
+				alert(res.data.token)
 				window.location.reload()
 			}
 		} catch (error: any) {
@@ -62,7 +64,7 @@ const LoginForm = () => {
 			<div className="flex justify-end items-center">
 				<button
 					type="submit"
-					className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-16 py-2 rounded cursor-pointer"
+					className="bg-blue-100 hover:bg-blue-200 text-blue-800 w-full px-16 py-2 rounded cursor-pointer"
 				>
 					<span className="font-bold">
 						{loading ? "Loading..." : "Login"}
