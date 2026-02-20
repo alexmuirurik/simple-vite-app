@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import type { User } from "../../types/user"
+import Logout from "./logout"
 
 const Navbar = ({ user }: { user: User | null }) => {
 	console.log(user)
@@ -28,9 +29,7 @@ const Navbar = ({ user }: { user: User | null }) => {
 							<button className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-8 py-2 rounded cursor-pointer">
 								Create Post
 							</button>
-							<button className="bg-blue-900 hover:bg-blue-800 text-blue-100 px-8 py-2 rounded cursor-pointer">
-								Logout
-							</button>
+							<Logout />
 						</>
 					) : (
 						<>
