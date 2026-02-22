@@ -2,10 +2,8 @@ import { FaSpinner } from "react-icons/fa"
 
 const Loading = () => {
 	return (
-		<div className="flex justify-center items-center">
-			<div className="animate-spin rounded-full h-32 w-32 border-t-2 border-neutral-200">
-                <FaSpinner />
-            </div>
+		<div className="flex justify-center items-center h-screen w-screen">
+			<FaSpinner className="text-xl text-teal-600 animate-spin" />
 		</div>
 	)
 }

@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom"
 import LoginForm from "../../components/auth/login-form"
-import Layout from "../../components/layouts/layout"
 import { useUser } from "../../hooks/useUser"
 import Loading from "../../components/layouts/loading"
+import AuthLayout from "../../components/layouts/auth-layout"
 
 const Login = () => {
 	const { data: user, isLoading } = useUser()
 	if (!isLoading && user) return (window.location.pathname = "/")
 
 	return (
-		<Layout>
+		<AuthLayout>
 			<div className="flex justify-center items-center mt-8">
 				<div className="flex flex-col justify-center items-center border border-neutral-200 w-120 rounded-md p-4">
 					<div className="div">
@@ -29,7 +29,7 @@ const Login = () => {
 					</div>
 				</div>
 			</div>
-		</Layout>
+		</AuthLayout>
 	)
 }
 

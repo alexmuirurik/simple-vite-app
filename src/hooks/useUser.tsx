@@ -1,5 +1,5 @@
 import { authAxios } from "../lib/axios"
-import { useQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from "@tanstack/react-query"
 import type { User } from "../types/user"
 
 const fetchUser = async (): Promise<User | null> => {
@@ -10,7 +10,7 @@ const fetchUser = async (): Promise<User | null> => {
 }
 
 export const useUser = () => {
-	return useQuery({
+	return useSuspenseQuery({
 		queryKey: ["user"],
 		queryFn: fetchUser,
 		retry: false,

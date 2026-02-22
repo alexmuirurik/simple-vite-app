@@ -1,9 +1,17 @@
 import { Link } from "react-router-dom"
 import type { User } from "../../types/user"
 import Logout from "./logout"
+import { useLocation } from "react-router-dom"
 
-const Navbar = ({ user }: { user: User | null }) => {
-	console.log(user)
+const Navbar = ({
+	user,
+	setShowCreatePost,
+}: {
+	user?: User | null | undefined
+	setShowCreatePost?: React.Dispatch<React.SetStateAction<boolean>>
+}) => {
+	const location = useLocation()
+	const currLocation = location.pathname === "/"
 	return (
 		<nav className="bg-white py-2 border-y border-neutral-300 rounded-2xl">
 			<div className="flex justify-between items-center mx-auto max-w-7xl">
@@ -15,20 +23,30 @@ const Navbar = ({ user }: { user: User | null }) => {
 						<Link to="/" className="text-blue-700 text-sm">
 							Home
 						</Link>
-						<Link to="/about" className="text-blue-700 text-sm">
+						<Link to="/messages" className="text-blue-700 text-sm">
 							Messages
 						</Link>
-						<Link to="/users" className="text-blue-700 text-sm">
-							Users
-						</Link>
+						{user?.firstName && (
+							<Link
+								to="/profile"
+								className="text-blue-700 text-sm"
+							>
+								Profile
+							</Link>
+						)}
 					</div>
 				</div>
 				<div className="flex items-center gap-4">
 					{user?.firstName ? (
 						<>
-							<button className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-8 py-2 rounded cursor-pointer">
-								Create Post
-							</button>
+							{currLocation && (
+								<button
+									className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-8 py-2 rounded cursor-pointer"
+									onClick={() => setShowCreatePost?.(true)}
+								>
+									Create Post
+								</button>
+							)}
 							<Logout />
 						</>
 					) : (
